@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ??</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff5f6d,#ffc371);
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+text-align:center;
+color:white;
+z-index:5;
+padding:20px;
+}
+
+h1{
+font-size:3rem;
+text-shadow:0 0 20px white;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 35px yellow;}
+}
+
+.cake{
+margin:40px auto;
+position:relative;
+width:220px;
+height:220px;
+transition:1s;
+}
+
+.layer{
+position:absolute;
+width:220px;
+height:60px;
+border-radius:12px;
+left:0;
+}
+
+.l1{
+bottom:0;
+background:#d2691e;
+}
+
+.l2{
+bottom:55px;
+background:#ffb347;
+}
+
+.l3{
+bottom:110px;
+background:#ff69b4;
+}
+
+.icing{
+position:absolute;
+top:95px;
+left:0;
+width:220px;
+height:25px;
+background:white;
+border-radius:50px;
+}
+
+.candle{
+position:absolute;
+width:14px;
+height:45px;
+background:#fff;
+top:45px;
+left:103px;
+}
+
+.flame{
+position:absolute;
+width:18px;
+height:18px;
+background:gold;
+border-radius:50%;
+top:25px;
+left:101px;
+animation:flicker .3s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+button{
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:#ff0066;
+color:white;
+font-size:20px;
+cursor:pointer;
+margin-top:20px;
+box-shadow:0 0 20px #fff;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.message{
+display:none;
+font-size:2rem;
+margin-top:20px;
+animation:pop 1s forwards;
+}
+
+@keyframes pop{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* Cake Cutting */
+
+.left{
+transition:1.5s;
+}
+
+.right{
+transition:1.5s;
+}
+
+.cut .left{
+transform:translateX(-55px) rotate(-15deg);
+}
+
+.cut .right{
+transform:translateX(55px) rotate(15deg);
+}
+
+/* Confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:18px;
+top:-20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+/* Balloons */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:float 12s linear infinite;
+}
+
+.balloon:after{
+content:'';
+position:absolute;
+width:2px;
+height:90px;
+background:white;
+left:34px;
+top:90px;
+}
+
+@keyframes float{
+to{
+transform:translateY(-120vh);
+}
+}
+
+/* Fireworks */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 2s infinite;
+}
+
+@keyframes explode{
+0%{
+box-shadow:0 0 0 white;
+opacity:1;
+}
+100%{
+box-shadow:
+0 -70px yellow,
+70px 0 red,
+-70px 0 cyan,
+0 70px lime,
+50px 50px orange,
+-50px -50px pink,
+50px -50px white,
+-50px 50px violet;
+opacity:0;
+}
+}
+
+@media(max-width:600px){
+
+h1{
+font-size:2rem;
+}
+
+.cake{
+transform:scale(.8);
+}
+
+button{
+font-size:18px;
+}
+
+.message{
+font-size:1.5rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div id="confetti"></div>
+
+<div class="balloon" style="left:10%;background:red;"></div>
+<div class="balloon" style="left:30%;background:blue;animation-delay:2s;"></div>
+<div class="balloon" style="left:50%;background:yellow;animation-delay:4s;"></div>
+<div class="balloon" style="left:70%;background:green;animation-delay:1s;"></div>
+<div class="balloon" style="left:90%;background:pink;animation-delay:3s;"></div>
+
+<div class="firework" style="left:20%;top:20%;"></div>
+<div class="firework" style="left:80%;top:25%;animation-delay:1s;"></div>
+<div class="firework" style="left:50%;top:15%;animation-delay:2s;"></div>
+
+<div class="container">
+
+<h1>?? Happy Birthday! ??</h1>
+
+<div class="cake" id="cake">
+
+<div class="left">
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3"></div>
+<div class="icing"></div>
+</div>
+
+<div class="right">
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3"></div>
+<div class="icing"></div>
+</div>
+
+<div class="candle"></div>
+<div class="flame"></div>
+
+</div>
+
+<button onclick="celebrate()">?? Celebrate ??</button>
+
+<div class="message" id="msg">
+?? Cake Cut Successfully!<br>
+?? Wishing You Endless Happiness,<br>
+Love, Joy & Success! ????
+</div>
+
+</div>
+
+<script>
+
+// Confetti
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+c.style.animationDuration=(3+Math.random()*5)+"s";
+c.style.opacity=Math.random();
+
+document.body.appendChild(c);
+
+}
+
+function celebrate(){
+
+document.getElementById("cake").classList.add("cut");
+
+document.querySelector(".flame").style.display="none";
+
+setTimeout(()=>{
+document.getElementById("msg").style.display="block";
+},1200);
+
+}
+
+</script>
+
+</body>
+</html>
